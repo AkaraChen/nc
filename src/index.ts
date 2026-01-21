@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 import { Command } from 'commander';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import {
   handleClean,
   handleCleanDeps,
@@ -9,9 +7,6 @@ import {
   handleCleanCache,
   type CleanOptions,
 } from './cli/commands/index.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const program = new Command();
 

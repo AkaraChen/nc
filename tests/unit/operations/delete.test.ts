@@ -160,6 +160,44 @@ describe('deleteFile', () => {
       expect(result.deleted).toBe(true);
       expect(result.error).toBeUndefined();
     });
+
+  });
+
+  describe('with invalid path', () => {
+    it('should reject protected paths', async () => {
+      const validation = validateSafePath('/', { projectRoot: tempDir });
+      const result = await deleteFile('/', validation, { dryRun: false, projectRoot: tempDir });
+
+      expect(result.deleted).toBe(false);
+      expect(result.error).toBeDefined();
+      expect(result.error).toContain('protected');
+    });
+
+    it('should reject paths that escape project root', async () => {
+      const validation = validateSafePath('../etc/passwd', { projectRoot: tempDir });
+      const result = await deleteFile('../etc/passwd', validation, { dryRun: false, projectRoot: tempDir });
+
+      expect(result.deleted).toBe(false);
+      expect(result.error).toContain('escapes project root');
+    });
+
+    it('should return error for invalid validation with dryRun', async () => {
+      const validation = validateSafePath('/protected', { projectRoot: tempDir });
+      const result = await deleteFile('/protected', validation, { dryRun: true, projectRoot: tempDir });
+
+      expect(result.deleted).toBe(false);
+      expect(result.dryRun).toBe(true);
+      expect(result.error).toBeDefined();
+    });
+
+    it('should return error for invalid validation without dryRun', async () => {
+      const validation = validateSafePath('/protected', { projectRoot: tempDir });
+      const result = await deleteFile('/protected', validation, { dryRun: false, projectRoot: tempDir });
+
+      expect(result.deleted).toBe(false);
+      expect(result.dryRun).toBe(false);
+      expect(result.error).toBeDefined();
+    });
   });
 });
 

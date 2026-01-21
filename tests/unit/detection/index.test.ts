@@ -129,6 +129,35 @@ describe('detectProject', () => {
     const nextCount = result.frameworks.filter((f) => f === 'next').length;
     expect(nextCount).toBe(1);
   });
+
+  it('should handle malformed package.json gracefully', async () => {
+    // Create a package.json with invalid JSON
+    await fixtures.createFile(tempDir, 'package.json', 'invalid json{');
+
+    // isNodeProject checks if file exists (it does)
+    // But when detectFromDependencies tries to parse it, it fails
+    const result = await detectProject(tempDir);
+
+    // Should handle gracefully - file exists but can't be parsed
+    // isNodeProject will be true (file exists), but functions will return empty arrays
+    expect(result).toBeDefined();
+  });
+
+  it('should handle package.json read error in monorepo detection', async () => {
+    await fixtures.createPackageJson(tempDir, {
+      name: 'test',
+      workspaces: ['packages/*'],
+    });
+
+    // Create pnpm-workspace.yaml (detected before package.json workspaces check)
+    await fixtures.createFile(tempDir, 'pnpm-workspace.yaml', 'packages:\n  - "packages/*"');
+
+    const result = await detectProject(tempDir);
+
+    // Should detect monorepo from pnpm-workspace.yaml
+    expect(result.isMonorepo).toBe(true);
+    expect(result.monorepoType).toBe('pnpm-workspace');
+  });
 });
 
 describe('formatDetectionResult', () => {

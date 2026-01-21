@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { execSync } from 'node:child_process';
-import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fixtures } from '../helpers/fixtures.js';
 

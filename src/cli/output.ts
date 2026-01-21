@@ -1,5 +1,5 @@
 import pc from 'picocolors';
-import type { DeleteResult, BatchDeleteResult } from '../core/operations/index.js';
+import type { BatchDeleteResult } from '../core/operations/index.js';
 import type { DetectionResult } from '../core/detection/index.js';
 
 /**

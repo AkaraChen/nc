@@ -1,5 +1,3 @@
-import type { Command } from 'commander';
-import path from 'node:path';
 import { detectProject } from '../../core/detection/index.js';
 import { discoverTargets, filterByCategory, batchDelete, filterByExclusions } from '../../core/operations/index.js';
 import { validateSafePath } from '../../core/safety.js';
