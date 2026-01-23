@@ -47,9 +47,9 @@ export function validateSafePath(
   // Resolve to absolute path
   const resolvedPath = path.resolve(options.projectRoot, targetPath);
 
-  // Check against protected paths
+  // Check against protected paths (exact match only - subdirectories are allowed)
   for (const protectedPath of PROTECTED_PATHS) {
-    if (resolvedPath === protectedPath || resolvedPath.startsWith(protectedPath + path.sep)) {
+    if (resolvedPath === protectedPath) {
       return {
         valid: false,
         reason: `Path is protected: ${targetPath}`,
