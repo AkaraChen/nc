@@ -170,7 +170,7 @@ nclean --recursive --exclude apps/api/dist
 
 ```bash
 # Clone repository
-git clone https://github.com/akrc/nc.git
+git clone https://github.com/AkaraChen/nc.git
 cd nc
 
 # Install dependencies
