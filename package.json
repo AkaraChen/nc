@@ -1,5 +1,5 @@
 {
-  "name": "nclean",
+  "name": "@akrc/nc",
   "version": "0.0.1",
   "description": "Node.js project cleanup CLI tool with framework-aware detection",
   "type": "module",
@@ -25,7 +25,16 @@
     "cli",
     "framework"
   ],
+  "author": "AkaraChen",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AkaraChen/nc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AkaraChen/nc/issues"
+  },
+  "homepage": "https://github.com/AkaraChen/nc#readme",
   "engines": {
     "node": ">=18.0.0"
   },
